@@ -48,6 +48,11 @@ func initFixture(t *testing.T) *fixture {
 		t.Fatalf("failed to set params: %v", err)
 	}
 
+	// Initialize counter to 0
+	if err := k.Counter.Set(ctx, 0); err != nil {
+		t.Fatalf("failed to set counter: %v", err)
+	}
+
 	return &fixture{
 		ctx:          ctx,
 		keeper:       k,

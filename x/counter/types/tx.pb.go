@@ -6,10 +6,6 @@ package types
 import (
 	context "context"
 	fmt "fmt"
-	io "io"
-	math "math"
-	math_bits "math/bits"
-
 	_ "github.com/cosmos/cosmos-proto"
 	_ "github.com/cosmos/cosmos-sdk/types/msgservice"
 	_ "github.com/cosmos/cosmos-sdk/types/tx/amino"
@@ -19,6 +15,9 @@ import (
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
+	io "io"
+	math "math"
+	math_bits "math/bits"
 )
 
 // Reference imports to suppress errors if they are not otherwise used.
@@ -127,36 +126,232 @@ func (m *MsgUpdateParamsResponse) XXX_DiscardUnknown() {
 
 var xxx_messageInfo_MsgUpdateParamsResponse proto.InternalMessageInfo
 
+// MsgIncrement increments the global counter by 1.
+type MsgIncrement struct {
+	// sender is the address that sends the increment message.
+	Sender string `protobuf:"bytes,1,opt,name=sender,proto3" json:"sender,omitempty"`
+}
+
+func (m *MsgIncrement) Reset()         { *m = MsgIncrement{} }
+func (m *MsgIncrement) String() string { return proto.CompactTextString(m) }
+func (*MsgIncrement) ProtoMessage()    {}
+func (*MsgIncrement) Descriptor() ([]byte, []int) {
+	return fileDescriptor_0264898734be2558, []int{2}
+}
+func (m *MsgIncrement) XXX_Unmarshal(b []byte) error {
+	return m.Unmarshal(b)
+}
+func (m *MsgIncrement) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	if deterministic {
+		return xxx_messageInfo_MsgIncrement.Marshal(b, m, deterministic)
+	} else {
+		b = b[:cap(b)]
+		n, err := m.MarshalToSizedBuffer(b)
+		if err != nil {
+			return nil, err
+		}
+		return b[:n], nil
+	}
+}
+func (m *MsgIncrement) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_MsgIncrement.Merge(m, src)
+}
+func (m *MsgIncrement) XXX_Size() int {
+	return m.Size()
+}
+func (m *MsgIncrement) XXX_DiscardUnknown() {
+	xxx_messageInfo_MsgIncrement.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_MsgIncrement proto.InternalMessageInfo
+
+func (m *MsgIncrement) GetSender() string {
+	if m != nil {
+		return m.Sender
+	}
+	return ""
+}
+
+// MsgIncrementResponse defines the response structure for executing a
+// MsgIncrement message.
+type MsgIncrementResponse struct {
+	// new_count is the counter value after incrementing.
+	NewCount int64 `protobuf:"varint,1,opt,name=new_count,json=newCount,proto3" json:"new_count,omitempty"`
+}
+
+func (m *MsgIncrementResponse) Reset()         { *m = MsgIncrementResponse{} }
+func (m *MsgIncrementResponse) String() string { return proto.CompactTextString(m) }
+func (*MsgIncrementResponse) ProtoMessage()    {}
+func (*MsgIncrementResponse) Descriptor() ([]byte, []int) {
+	return fileDescriptor_0264898734be2558, []int{3}
+}
+func (m *MsgIncrementResponse) XXX_Unmarshal(b []byte) error {
+	return m.Unmarshal(b)
+}
+func (m *MsgIncrementResponse) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	if deterministic {
+		return xxx_messageInfo_MsgIncrementResponse.Marshal(b, m, deterministic)
+	} else {
+		b = b[:cap(b)]
+		n, err := m.MarshalToSizedBuffer(b)
+		if err != nil {
+			return nil, err
+		}
+		return b[:n], nil
+	}
+}
+func (m *MsgIncrementResponse) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_MsgIncrementResponse.Merge(m, src)
+}
+func (m *MsgIncrementResponse) XXX_Size() int {
+	return m.Size()
+}
+func (m *MsgIncrementResponse) XXX_DiscardUnknown() {
+	xxx_messageInfo_MsgIncrementResponse.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_MsgIncrementResponse proto.InternalMessageInfo
+
+func (m *MsgIncrementResponse) GetNewCount() int64 {
+	if m != nil {
+		return m.NewCount
+	}
+	return 0
+}
+
+// MsgDecrement decrements the global counter by 1.
+type MsgDecrement struct {
+	// sender is the address that sends the decrement message.
+	Sender string `protobuf:"bytes,1,opt,name=sender,proto3" json:"sender,omitempty"`
+}
+
+func (m *MsgDecrement) Reset()         { *m = MsgDecrement{} }
+func (m *MsgDecrement) String() string { return proto.CompactTextString(m) }
+func (*MsgDecrement) ProtoMessage()    {}
+func (*MsgDecrement) Descriptor() ([]byte, []int) {
+	return fileDescriptor_0264898734be2558, []int{4}
+}
+func (m *MsgDecrement) XXX_Unmarshal(b []byte) error {
+	return m.Unmarshal(b)
+}
+func (m *MsgDecrement) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	if deterministic {
+		return xxx_messageInfo_MsgDecrement.Marshal(b, m, deterministic)
+	} else {
+		b = b[:cap(b)]
+		n, err := m.MarshalToSizedBuffer(b)
+		if err != nil {
+			return nil, err
+		}
+		return b[:n], nil
+	}
+}
+func (m *MsgDecrement) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_MsgDecrement.Merge(m, src)
+}
+func (m *MsgDecrement) XXX_Size() int {
+	return m.Size()
+}
+func (m *MsgDecrement) XXX_DiscardUnknown() {
+	xxx_messageInfo_MsgDecrement.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_MsgDecrement proto.InternalMessageInfo
+
+func (m *MsgDecrement) GetSender() string {
+	if m != nil {
+		return m.Sender
+	}
+	return ""
+}
+
+// MsgDecrementResponse defines the response structure for executing a
+// MsgDecrement message.
+type MsgDecrementResponse struct {
+	// new_count is the counter value after decrementing.
+	NewCount int64 `protobuf:"varint,1,opt,name=new_count,json=newCount,proto3" json:"new_count,omitempty"`
+}
+
+func (m *MsgDecrementResponse) Reset()         { *m = MsgDecrementResponse{} }
+func (m *MsgDecrementResponse) String() string { return proto.CompactTextString(m) }
+func (*MsgDecrementResponse) ProtoMessage()    {}
+func (*MsgDecrementResponse) Descriptor() ([]byte, []int) {
+	return fileDescriptor_0264898734be2558, []int{5}
+}
+func (m *MsgDecrementResponse) XXX_Unmarshal(b []byte) error {
+	return m.Unmarshal(b)
+}
+func (m *MsgDecrementResponse) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	if deterministic {
+		return xxx_messageInfo_MsgDecrementResponse.Marshal(b, m, deterministic)
+	} else {
+		b = b[:cap(b)]
+		n, err := m.MarshalToSizedBuffer(b)
+		if err != nil {
+			return nil, err
+		}
+		return b[:n], nil
+	}
+}
+func (m *MsgDecrementResponse) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_MsgDecrementResponse.Merge(m, src)
+}
+func (m *MsgDecrementResponse) XXX_Size() int {
+	return m.Size()
+}
+func (m *MsgDecrementResponse) XXX_DiscardUnknown() {
+	xxx_messageInfo_MsgDecrementResponse.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_MsgDecrementResponse proto.InternalMessageInfo
+
+func (m *MsgDecrementResponse) GetNewCount() int64 {
+	if m != nil {
+		return m.NewCount
+	}
+	return 0
+}
+
 func init() {
 	proto.RegisterType((*MsgUpdateParams)(nil), "counter.counter.v1.MsgUpdateParams")
 	proto.RegisterType((*MsgUpdateParamsResponse)(nil), "counter.counter.v1.MsgUpdateParamsResponse")
+	proto.RegisterType((*MsgIncrement)(nil), "counter.counter.v1.MsgIncrement")
+	proto.RegisterType((*MsgIncrementResponse)(nil), "counter.counter.v1.MsgIncrementResponse")
+	proto.RegisterType((*MsgDecrement)(nil), "counter.counter.v1.MsgDecrement")
+	proto.RegisterType((*MsgDecrementResponse)(nil), "counter.counter.v1.MsgDecrementResponse")
 }
 
 func init() { proto.RegisterFile("counter/counter/v1/tx.proto", fileDescriptor_0264898734be2558) }
 
 var fileDescriptor_0264898734be2558 = []byte{
-	// 321 bytes of a gzipped FileDescriptorProto
+	// 430 bytes of a gzipped FileDescriptorProto
 	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xe2, 0x92, 0x4e, 0xce, 0x2f, 0xcd,
 	0x2b, 0x49, 0x2d, 0xd2, 0x87, 0xd1, 0x65, 0x86, 0xfa, 0x25, 0x15, 0x7a, 0x05, 0x45, 0xf9, 0x25,
 	0xf9, 0x42, 0x42, 0x50, 0x41, 0x3d, 0x18, 0x5d, 0x66, 0x28, 0x25, 0x98, 0x98, 0x9b, 0x99, 0x97,
 	0xaf, 0x0f, 0x26, 0x21, 0xca, 0xa4, 0xc4, 0x93, 0xf3, 0x8b, 0x73, 0xf3, 0x8b, 0xf5, 0x73, 0x8b,
 	0xd3, 0x41, 0xda, 0x73, 0x8b, 0xd3, 0xa1, 0x12, 0x92, 0x10, 0x89, 0x78, 0x30, 0x4f, 0x1f, 0xc2,
-	0x81, 0x4a, 0x89, 0xa4, 0xe7, 0xa7, 0xe7, 0x43, 0xc4, 0x41, 0x2c, 0xa8, 0xa8, 0x3c, 0x16, 0xd7,
-	0x14, 0x24, 0x16, 0x25, 0xe6, 0x42, 0xb5, 0x29, 0xed, 0x63, 0xe4, 0xe2, 0xf7, 0x2d, 0x4e, 0x0f,
-	0x2d, 0x48, 0x49, 0x2c, 0x49, 0x0d, 0x00, 0xcb, 0x08, 0x99, 0x71, 0x71, 0x26, 0x96, 0x96, 0x64,
-	0xe4, 0x17, 0x65, 0x96, 0x54, 0x4a, 0x30, 0x2a, 0x30, 0x6a, 0x70, 0x3a, 0x49, 0x5c, 0xda, 0xa2,
-	0x2b, 0x02, 0xb5, 0xcf, 0x31, 0x25, 0xa5, 0x28, 0xb5, 0xb8, 0x38, 0xb8, 0xa4, 0x28, 0x33, 0x2f,
-	0x3d, 0x08, 0xa1, 0x54, 0xc8, 0x96, 0x8b, 0x0d, 0x62, 0xb6, 0x04, 0x93, 0x02, 0xa3, 0x06, 0xb7,
-	0x91, 0x94, 0x1e, 0xa6, 0x77, 0xf5, 0x20, 0x76, 0x38, 0x71, 0x9e, 0xb8, 0x27, 0xcf, 0xb0, 0xe2,
-	0xf9, 0x06, 0x2d, 0xc6, 0x20, 0xa8, 0x26, 0x2b, 0x93, 0xa6, 0xe7, 0x1b, 0xb4, 0x10, 0xc6, 0x75,
-	0x3d, 0xdf, 0xa0, 0xa5, 0x08, 0x73, 0x76, 0x05, 0xdc, 0x03, 0x68, 0x8e, 0x55, 0x92, 0xe4, 0x12,
-	0x47, 0x13, 0x0a, 0x4a, 0x2d, 0x2e, 0xc8, 0xcf, 0x2b, 0x4e, 0x35, 0xca, 0xe3, 0x62, 0xf6, 0x2d,
-	0x4e, 0x17, 0x4a, 0xe0, 0xe2, 0x41, 0xf1, 0x9e, 0x32, 0x36, 0x67, 0xa1, 0x99, 0x21, 0xa5, 0x4d,
-	0x84, 0x22, 0x98, 0x45, 0x52, 0xac, 0x0d, 0x20, 0x8f, 0x38, 0x19, 0x9e, 0x78, 0x24, 0xc7, 0x78,
-	0xe1, 0x91, 0x1c, 0xe3, 0x83, 0x47, 0x72, 0x8c, 0x13, 0x1e, 0xcb, 0x31, 0x5c, 0x78, 0x2c, 0xc7,
-	0x70, 0xe3, 0xb1, 0x1c, 0x43, 0x94, 0x38, 0xa6, 0x3f, 0x4a, 0x2a, 0x0b, 0x52, 0x8b, 0x93, 0xd8,
-	0xc0, 0xb1, 0x60, 0x0c, 0x08, 0x00, 0x00, 0xff, 0xff, 0xe7, 0x79, 0x46, 0xbc, 0x36, 0x02, 0x00,
-	0x00,
+	0x81, 0x4a, 0xc9, 0x63, 0xb1, 0xb7, 0x20, 0xb1, 0x28, 0x31, 0x17, 0xa6, 0x40, 0x24, 0x3d, 0x3f,
+	0x3d, 0x1f, 0xa2, 0x11, 0xc4, 0x82, 0x88, 0x2a, 0xed, 0x63, 0xe4, 0xe2, 0xf7, 0x2d, 0x4e, 0x0f,
+	0x2d, 0x48, 0x49, 0x2c, 0x49, 0x0d, 0x00, 0xab, 0x17, 0x32, 0xe3, 0xe2, 0x4c, 0x2c, 0x2d, 0xc9,
+	0xc8, 0x2f, 0xca, 0x2c, 0xa9, 0x94, 0x60, 0x54, 0x60, 0xd4, 0xe0, 0x74, 0x92, 0xb8, 0xb4, 0x45,
+	0x57, 0x04, 0x6a, 0x9f, 0x63, 0x4a, 0x4a, 0x51, 0x6a, 0x71, 0x71, 0x70, 0x49, 0x51, 0x66, 0x5e,
+	0x7a, 0x10, 0x42, 0xa9, 0x90, 0x2d, 0x17, 0x1b, 0xc4, 0x46, 0x09, 0x26, 0x05, 0x46, 0x0d, 0x6e,
+	0x23, 0x29, 0x3d, 0x4c, 0xef, 0xea, 0x41, 0xec, 0x70, 0xe2, 0x3c, 0x71, 0x4f, 0x9e, 0x61, 0xc5,
+	0xf3, 0x0d, 0x5a, 0x8c, 0x41, 0x50, 0x4d, 0x56, 0x26, 0x4d, 0xcf, 0x37, 0x68, 0x21, 0x8c, 0xeb,
+	0x7a, 0xbe, 0x41, 0x4b, 0x11, 0xe6, 0x99, 0x0a, 0xb8, 0xb7, 0xd0, 0x1c, 0xab, 0x24, 0xc9, 0x25,
+	0x8e, 0x26, 0x14, 0x94, 0x5a, 0x5c, 0x90, 0x9f, 0x57, 0x9c, 0xaa, 0xe4, 0xcb, 0xc5, 0xe3, 0x5b,
+	0x9c, 0xee, 0x99, 0x97, 0x5c, 0x94, 0x9a, 0x9b, 0x9a, 0x57, 0x22, 0x64, 0xc0, 0xc5, 0x56, 0x9c,
+	0x9a, 0x97, 0x92, 0x5a, 0x44, 0xd0, 0x53, 0x50, 0x75, 0x56, 0xdc, 0x20, 0x27, 0x41, 0x39, 0x4a,
+	0xc6, 0x5c, 0x22, 0xc8, 0xc6, 0xc1, 0xac, 0x11, 0x92, 0xe6, 0xe2, 0xcc, 0x4b, 0x2d, 0x8f, 0x07,
+	0x3b, 0x10, 0x6c, 0x32, 0x73, 0x10, 0x47, 0x5e, 0x6a, 0xb9, 0x33, 0x88, 0x0f, 0x75, 0x83, 0x4b,
+	0x2a, 0x55, 0xdd, 0x00, 0x37, 0x8e, 0x28, 0x37, 0x18, 0x2d, 0x60, 0xe2, 0x62, 0xf6, 0x2d, 0x4e,
+	0x17, 0x4a, 0xe0, 0xe2, 0x41, 0x89, 0x67, 0x65, 0x6c, 0xf1, 0x83, 0x16, 0x98, 0x52, 0xda, 0x44,
+	0x28, 0x82, 0x3b, 0x23, 0x9c, 0x8b, 0x13, 0x11, 0xdc, 0x0a, 0x38, 0x74, 0xc2, 0x55, 0x48, 0x69,
+	0x10, 0x52, 0x81, 0x6c, 0x30, 0x22, 0x0c, 0x71, 0x19, 0x0c, 0x57, 0x81, 0xd3, 0x60, 0x8c, 0x80,
+	0x93, 0x62, 0x6d, 0x00, 0xa5, 0x41, 0x27, 0xc3, 0x13, 0x8f, 0xe4, 0x18, 0x2f, 0x3c, 0x92, 0x63,
+	0x7c, 0xf0, 0x48, 0x8e, 0x71, 0xc2, 0x63, 0x39, 0x86, 0x0b, 0x8f, 0xe5, 0x18, 0x6e, 0x3c, 0x96,
+	0x63, 0x88, 0x12, 0xc7, 0x4c, 0x82, 0x25, 0x95, 0x05, 0xa9, 0xc5, 0x49, 0x6c, 0xe0, 0x0c, 0x64,
+	0x0c, 0x08, 0x00, 0x00, 0xff, 0xff, 0x36, 0xb2, 0xf1, 0x31, 0xf1, 0x03, 0x00, 0x00,
 }
 
 // Reference imports to suppress errors if they are not otherwise used.
@@ -174,6 +369,10 @@ type MsgClient interface {
 	// UpdateParams defines a (governance) operation for updating the module
 	// parameters. The authority defaults to the x/gov module account.
 	UpdateParams(ctx context.Context, in *MsgUpdateParams, opts ...grpc.CallOption) (*MsgUpdateParamsResponse, error)
+	// Increment increments the global counter by 1
+	Increment(ctx context.Context, in *MsgIncrement, opts ...grpc.CallOption) (*MsgIncrementResponse, error)
+	// Decrement decrements the global counter by 1
+	Decrement(ctx context.Context, in *MsgDecrement, opts ...grpc.CallOption) (*MsgDecrementResponse, error)
 }
 
 type msgClient struct {
@@ -193,11 +392,33 @@ func (c *msgClient) UpdateParams(ctx context.Context, in *MsgUpdateParams, opts 
 	return out, nil
 }
 
+func (c *msgClient) Increment(ctx context.Context, in *MsgIncrement, opts ...grpc.CallOption) (*MsgIncrementResponse, error) {
+	out := new(MsgIncrementResponse)
+	err := c.cc.Invoke(ctx, "/counter.counter.v1.Msg/Increment", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *msgClient) Decrement(ctx context.Context, in *MsgDecrement, opts ...grpc.CallOption) (*MsgDecrementResponse, error) {
+	out := new(MsgDecrementResponse)
+	err := c.cc.Invoke(ctx, "/counter.counter.v1.Msg/Decrement", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MsgServer is the server API for Msg service.
 type MsgServer interface {
 	// UpdateParams defines a (governance) operation for updating the module
 	// parameters. The authority defaults to the x/gov module account.
 	UpdateParams(context.Context, *MsgUpdateParams) (*MsgUpdateParamsResponse, error)
+	// Increment increments the global counter by 1
+	Increment(context.Context, *MsgIncrement) (*MsgIncrementResponse, error)
+	// Decrement decrements the global counter by 1
+	Decrement(context.Context, *MsgDecrement) (*MsgDecrementResponse, error)
 }
 
 // UnimplementedMsgServer can be embedded to have forward compatible implementations.
@@ -206,6 +427,12 @@ type UnimplementedMsgServer struct {
 
 func (*UnimplementedMsgServer) UpdateParams(ctx context.Context, req *MsgUpdateParams) (*MsgUpdateParamsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateParams not implemented")
+}
+func (*UnimplementedMsgServer) Increment(ctx context.Context, req *MsgIncrement) (*MsgIncrementResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Increment not implemented")
+}
+func (*UnimplementedMsgServer) Decrement(ctx context.Context, req *MsgDecrement) (*MsgDecrementResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Decrement not implemented")
 }
 
 func RegisterMsgServer(s grpc1.Server, srv MsgServer) {
@@ -230,6 +457,42 @@ func _Msg_UpdateParams_Handler(srv interface{}, ctx context.Context, dec func(in
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Msg_Increment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MsgIncrement)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MsgServer).Increment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/counter.counter.v1.Msg/Increment",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MsgServer).Increment(ctx, req.(*MsgIncrement))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Msg_Decrement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MsgDecrement)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MsgServer).Decrement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/counter.counter.v1.Msg/Decrement",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MsgServer).Decrement(ctx, req.(*MsgDecrement))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 var Msg_serviceDesc = _Msg_serviceDesc
 var _Msg_serviceDesc = grpc.ServiceDesc{
 	ServiceName: "counter.counter.v1.Msg",
@@ -238,6 +501,14 @@ var _Msg_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateParams",
 			Handler:    _Msg_UpdateParams_Handler,
+		},
+		{
+			MethodName: "Increment",
+			Handler:    _Msg_Increment_Handler,
+		},
+		{
+			MethodName: "Decrement",
+			Handler:    _Msg_Decrement_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
@@ -307,6 +578,122 @@ func (m *MsgUpdateParamsResponse) MarshalToSizedBuffer(dAtA []byte) (int, error)
 	return len(dAtA) - i, nil
 }
 
+func (m *MsgIncrement) Marshal() (dAtA []byte, err error) {
+	size := m.Size()
+	dAtA = make([]byte, size)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
+	if err != nil {
+		return nil, err
+	}
+	return dAtA[:n], nil
+}
+
+func (m *MsgIncrement) MarshalTo(dAtA []byte) (int, error) {
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *MsgIncrement) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
+	_ = i
+	var l int
+	_ = l
+	if len(m.Sender) > 0 {
+		i -= len(m.Sender)
+		copy(dAtA[i:], m.Sender)
+		i = encodeVarintTx(dAtA, i, uint64(len(m.Sender)))
+		i--
+		dAtA[i] = 0xa
+	}
+	return len(dAtA) - i, nil
+}
+
+func (m *MsgIncrementResponse) Marshal() (dAtA []byte, err error) {
+	size := m.Size()
+	dAtA = make([]byte, size)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
+	if err != nil {
+		return nil, err
+	}
+	return dAtA[:n], nil
+}
+
+func (m *MsgIncrementResponse) MarshalTo(dAtA []byte) (int, error) {
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *MsgIncrementResponse) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
+	_ = i
+	var l int
+	_ = l
+	if m.NewCount != 0 {
+		i = encodeVarintTx(dAtA, i, uint64(m.NewCount))
+		i--
+		dAtA[i] = 0x8
+	}
+	return len(dAtA) - i, nil
+}
+
+func (m *MsgDecrement) Marshal() (dAtA []byte, err error) {
+	size := m.Size()
+	dAtA = make([]byte, size)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
+	if err != nil {
+		return nil, err
+	}
+	return dAtA[:n], nil
+}
+
+func (m *MsgDecrement) MarshalTo(dAtA []byte) (int, error) {
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *MsgDecrement) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
+	_ = i
+	var l int
+	_ = l
+	if len(m.Sender) > 0 {
+		i -= len(m.Sender)
+		copy(dAtA[i:], m.Sender)
+		i = encodeVarintTx(dAtA, i, uint64(len(m.Sender)))
+		i--
+		dAtA[i] = 0xa
+	}
+	return len(dAtA) - i, nil
+}
+
+func (m *MsgDecrementResponse) Marshal() (dAtA []byte, err error) {
+	size := m.Size()
+	dAtA = make([]byte, size)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
+	if err != nil {
+		return nil, err
+	}
+	return dAtA[:n], nil
+}
+
+func (m *MsgDecrementResponse) MarshalTo(dAtA []byte) (int, error) {
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *MsgDecrementResponse) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
+	_ = i
+	var l int
+	_ = l
+	if m.NewCount != 0 {
+		i = encodeVarintTx(dAtA, i, uint64(m.NewCount))
+		i--
+		dAtA[i] = 0x8
+	}
+	return len(dAtA) - i, nil
+}
+
 func encodeVarintTx(dAtA []byte, offset int, v uint64) int {
 	offset -= sovTx(v)
 	base := offset
@@ -339,6 +726,56 @@ func (m *MsgUpdateParamsResponse) Size() (n int) {
 	}
 	var l int
 	_ = l
+	return n
+}
+
+func (m *MsgIncrement) Size() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	l = len(m.Sender)
+	if l > 0 {
+		n += 1 + l + sovTx(uint64(l))
+	}
+	return n
+}
+
+func (m *MsgIncrementResponse) Size() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	if m.NewCount != 0 {
+		n += 1 + sovTx(uint64(m.NewCount))
+	}
+	return n
+}
+
+func (m *MsgDecrement) Size() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	l = len(m.Sender)
+	if l > 0 {
+		n += 1 + l + sovTx(uint64(l))
+	}
+	return n
+}
+
+func (m *MsgDecrementResponse) Size() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	if m.NewCount != 0 {
+		n += 1 + sovTx(uint64(m.NewCount))
+	}
 	return n
 }
 
@@ -492,6 +929,308 @@ func (m *MsgUpdateParamsResponse) Unmarshal(dAtA []byte) error {
 			return fmt.Errorf("proto: MsgUpdateParamsResponse: illegal tag %d (wire type %d)", fieldNum, wire)
 		}
 		switch fieldNum {
+		default:
+			iNdEx = preIndex
+			skippy, err := skipTx(dAtA[iNdEx:])
+			if err != nil {
+				return err
+			}
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
+				return ErrInvalidLengthTx
+			}
+			if (iNdEx + skippy) > l {
+				return io.ErrUnexpectedEOF
+			}
+			iNdEx += skippy
+		}
+	}
+
+	if iNdEx > l {
+		return io.ErrUnexpectedEOF
+	}
+	return nil
+}
+func (m *MsgIncrement) Unmarshal(dAtA []byte) error {
+	l := len(dAtA)
+	iNdEx := 0
+	for iNdEx < l {
+		preIndex := iNdEx
+		var wire uint64
+		for shift := uint(0); ; shift += 7 {
+			if shift >= 64 {
+				return ErrIntOverflowTx
+			}
+			if iNdEx >= l {
+				return io.ErrUnexpectedEOF
+			}
+			b := dAtA[iNdEx]
+			iNdEx++
+			wire |= uint64(b&0x7F) << shift
+			if b < 0x80 {
+				break
+			}
+		}
+		fieldNum := int32(wire >> 3)
+		wireType := int(wire & 0x7)
+		if wireType == 4 {
+			return fmt.Errorf("proto: MsgIncrement: wiretype end group for non-group")
+		}
+		if fieldNum <= 0 {
+			return fmt.Errorf("proto: MsgIncrement: illegal tag %d (wire type %d)", fieldNum, wire)
+		}
+		switch fieldNum {
+		case 1:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Sender", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowTx
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return ErrInvalidLengthTx
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLengthTx
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.Sender = string(dAtA[iNdEx:postIndex])
+			iNdEx = postIndex
+		default:
+			iNdEx = preIndex
+			skippy, err := skipTx(dAtA[iNdEx:])
+			if err != nil {
+				return err
+			}
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
+				return ErrInvalidLengthTx
+			}
+			if (iNdEx + skippy) > l {
+				return io.ErrUnexpectedEOF
+			}
+			iNdEx += skippy
+		}
+	}
+
+	if iNdEx > l {
+		return io.ErrUnexpectedEOF
+	}
+	return nil
+}
+func (m *MsgIncrementResponse) Unmarshal(dAtA []byte) error {
+	l := len(dAtA)
+	iNdEx := 0
+	for iNdEx < l {
+		preIndex := iNdEx
+		var wire uint64
+		for shift := uint(0); ; shift += 7 {
+			if shift >= 64 {
+				return ErrIntOverflowTx
+			}
+			if iNdEx >= l {
+				return io.ErrUnexpectedEOF
+			}
+			b := dAtA[iNdEx]
+			iNdEx++
+			wire |= uint64(b&0x7F) << shift
+			if b < 0x80 {
+				break
+			}
+		}
+		fieldNum := int32(wire >> 3)
+		wireType := int(wire & 0x7)
+		if wireType == 4 {
+			return fmt.Errorf("proto: MsgIncrementResponse: wiretype end group for non-group")
+		}
+		if fieldNum <= 0 {
+			return fmt.Errorf("proto: MsgIncrementResponse: illegal tag %d (wire type %d)", fieldNum, wire)
+		}
+		switch fieldNum {
+		case 1:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field NewCount", wireType)
+			}
+			m.NewCount = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowTx
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.NewCount |= int64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		default:
+			iNdEx = preIndex
+			skippy, err := skipTx(dAtA[iNdEx:])
+			if err != nil {
+				return err
+			}
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
+				return ErrInvalidLengthTx
+			}
+			if (iNdEx + skippy) > l {
+				return io.ErrUnexpectedEOF
+			}
+			iNdEx += skippy
+		}
+	}
+
+	if iNdEx > l {
+		return io.ErrUnexpectedEOF
+	}
+	return nil
+}
+func (m *MsgDecrement) Unmarshal(dAtA []byte) error {
+	l := len(dAtA)
+	iNdEx := 0
+	for iNdEx < l {
+		preIndex := iNdEx
+		var wire uint64
+		for shift := uint(0); ; shift += 7 {
+			if shift >= 64 {
+				return ErrIntOverflowTx
+			}
+			if iNdEx >= l {
+				return io.ErrUnexpectedEOF
+			}
+			b := dAtA[iNdEx]
+			iNdEx++
+			wire |= uint64(b&0x7F) << shift
+			if b < 0x80 {
+				break
+			}
+		}
+		fieldNum := int32(wire >> 3)
+		wireType := int(wire & 0x7)
+		if wireType == 4 {
+			return fmt.Errorf("proto: MsgDecrement: wiretype end group for non-group")
+		}
+		if fieldNum <= 0 {
+			return fmt.Errorf("proto: MsgDecrement: illegal tag %d (wire type %d)", fieldNum, wire)
+		}
+		switch fieldNum {
+		case 1:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Sender", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowTx
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return ErrInvalidLengthTx
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLengthTx
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.Sender = string(dAtA[iNdEx:postIndex])
+			iNdEx = postIndex
+		default:
+			iNdEx = preIndex
+			skippy, err := skipTx(dAtA[iNdEx:])
+			if err != nil {
+				return err
+			}
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
+				return ErrInvalidLengthTx
+			}
+			if (iNdEx + skippy) > l {
+				return io.ErrUnexpectedEOF
+			}
+			iNdEx += skippy
+		}
+	}
+
+	if iNdEx > l {
+		return io.ErrUnexpectedEOF
+	}
+	return nil
+}
+func (m *MsgDecrementResponse) Unmarshal(dAtA []byte) error {
+	l := len(dAtA)
+	iNdEx := 0
+	for iNdEx < l {
+		preIndex := iNdEx
+		var wire uint64
+		for shift := uint(0); ; shift += 7 {
+			if shift >= 64 {
+				return ErrIntOverflowTx
+			}
+			if iNdEx >= l {
+				return io.ErrUnexpectedEOF
+			}
+			b := dAtA[iNdEx]
+			iNdEx++
+			wire |= uint64(b&0x7F) << shift
+			if b < 0x80 {
+				break
+			}
+		}
+		fieldNum := int32(wire >> 3)
+		wireType := int(wire & 0x7)
+		if wireType == 4 {
+			return fmt.Errorf("proto: MsgDecrementResponse: wiretype end group for non-group")
+		}
+		if fieldNum <= 0 {
+			return fmt.Errorf("proto: MsgDecrementResponse: illegal tag %d (wire type %d)", fieldNum, wire)
+		}
+		switch fieldNum {
+		case 1:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field NewCount", wireType)
+			}
+			m.NewCount = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowTx
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.NewCount |= int64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
 		default:
 			iNdEx = preIndex
 			skippy, err := skipTx(dAtA[iNdEx:])

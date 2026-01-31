@@ -14,4 +14,7 @@ message GenesisState {
     (gogoproto.nullable) = false,
     (amino.dont_omitempty) = true
   ];
+
+  // count is the initial counter value.
+  int64 count = 2;
 }

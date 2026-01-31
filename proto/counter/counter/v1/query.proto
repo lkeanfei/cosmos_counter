@@ -15,6 +15,11 @@ service Query {
   rpc Params(QueryParamsRequest) returns (QueryParamsResponse) {
     option (google.api.http).get = "/counter/counter/v1/params";
   }
+
+  // GetCount queries the current counter value.
+  rpc GetCount(QueryGetCountRequest) returns (QueryGetCountResponse) {
+    option (google.api.http).get = "/counter/counter/v1/count";
+  }
 }
 
 // QueryParamsRequest is request type for the Query/Params RPC method.
@@ -27,4 +32,13 @@ message QueryParamsResponse {
     (gogoproto.nullable) = false,
     (amino.dont_omitempty) = true
   ];
+}
+
+// QueryGetCountRequest is request type for the Query/GetCount RPC method.
+message QueryGetCountRequest {}
+
+// QueryGetCountResponse is response type for the Query/GetCount RPC method.
+message QueryGetCountResponse {
+  // count is the current counter value.
+  int64 count = 1;
 }

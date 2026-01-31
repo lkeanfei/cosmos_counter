@@ -17,3 +17,6 @@ const (
 
 // ParamsKey is the prefix to retrieve all Params
 var ParamsKey = collections.NewPrefix("p_counter")
+
+// CounterKey is the prefix for the counter state
+var CounterKey = collections.NewPrefix("counter_value")
